@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "woodterm"
+version = "0.1.0"
+description = "Wood Term — cross-platform serial + network terminal for offshore survey device testing"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Woody Straley", email = "woodrowstraley@gmail.com" },
+]
+license = { text = "Proprietary" }
+keywords = ["serial", "terminal", "nmea", "survey", "offshore", "udp", "tcp", "multicast"]
+dependencies = [
+    "PySide6>=6.6",
+    "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyinstaller>=6.0",
+]
+
+[project.scripts]
+woodterm = "woodterm.app:main"
+
+[project.gui-scripts]
+woodterm-gui = "woodterm.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["woodterm*"]
+
+[tool.setuptools.package-data]
+woodterm = ["../assets/*.png"]
