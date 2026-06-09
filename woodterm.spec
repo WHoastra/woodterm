@@ -5,7 +5,7 @@ Single-file Windows x64 build:
 
     pyinstaller woodterm.spec
 
-Produces ``dist/WoodTerm.exe`` with the console hidden and the app icon bundled.
+Produces ``dist/WoodTerm_1.5.exe`` with the console hidden and the app icon bundled.
 Runs on Linux/macOS as well (drop the ``icon=`` .ico requirement on those).
 """
 
@@ -43,7 +43,7 @@ exe = EXE(
     a.zipfiles,
     a.datas,
     [],
-    name="WoodTerm",
+    name="WoodTerm_1.5",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

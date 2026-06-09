@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 CONFIG_DIR = Path.home() / "woodterm_configs"
 
 from .. import __app_name__, __author__, __version__
+from .help_dialog import open_howto
 from .session_tab import SessionTab
 
 _MIN_FONT = 7
@@ -115,6 +116,11 @@ class MainWindow(QMainWindow):
         theme_menu.addAction(dark_act)
 
         help_menu = menubar.addMenu("&Help")
+        howto_act = QAction("&How To / User Guide", self)
+        howto_act.setShortcut(QKeySequence.StandardKey.HelpContents)
+        howto_act.triggered.connect(self._show_howto)
+        help_menu.addAction(howto_act)
+        help_menu.addSeparator()
         about_act = QAction("&About", self)
         about_act.triggered.connect(self._about)
         help_menu.addAction(about_act)
@@ -261,6 +267,10 @@ class MainWindow(QMainWindow):
             pass
 
     # --- help -------------------------------------------------------------
+    def _show_howto(self) -> None:
+        # Generate the standalone HTML guide and open it in the default browser.
+        open_howto(self)
+
     def _about(self) -> None:
         QMessageBox.about(
             self,
@@ -269,6 +279,10 @@ class MainWindow(QMainWindow):
             f"<p>Version {__version__}</p>"
             f"<p>Serial + network terminal for offshore survey device testing.</p>"
             f"<p>Serial · TCP client/server · UDP (unicast/multicast/broadcast)</p>"
+            f"<p><b>Bridge serial data to the network</b> — repeat any serial "
+            f"(or other) input out over UDP (unicast / broadcast / multicast).</p>"
+            f"<p><b>Replay previously recorded data</b> — play back saved protocol "
+            f"files to simulate a device for testing.</p>"
             f"<p>{__author__}</p>",
         )
 

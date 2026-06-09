@@ -8,6 +8,28 @@ IP-based sensor data (GNSS, gyro, MRU, USBL, echo sounders, DP systems).
 
 ---
 
+## Download
+
+**[⬇ Download the latest Windows build (WoodTerm_1.5.exe)](https://github.com/WHoastra/woodterm/releases/latest/download/WoodTerm_1.5.exe)**
+
+A single self-contained file — no Python or install needed. Runs on Windows
+10/11 (64-bit): download and double-click. (It's unsigned, so on first launch
+choose *More info → Run anyway* on the SmartScreen prompt.) All builds are on the
+[Releases page](https://github.com/WHoastra/woodterm/releases).
+
+## Screenshots
+
+**Configure an input** — serial / TCP / UDP, with file logging and a
+serial → network repeater per session:
+
+![Wood Term — connection configuration](docs/screenshots/connection.png)
+
+**Live data + protocol playback** — incoming NMEA with inline checksum
+validation (green ✓), while the simulator replays a recorded protocol file to
+act as the device:
+
+![Wood Term — live data and simulator playback](docs/screenshots/live-playback.png)
+
 ## Features
 
 - **Four transports**, all behind one `Connection` abstraction:
@@ -30,8 +52,17 @@ IP-based sensor data (GNSS, gyro, MRU, USBL, echo sounders, DP systems).
 - **NMEA-0183** checksum validation inline (green ✓ / red ✗) in line mode.
 - **Message rate (Hz)** over a rolling 1-second window, plus RX/TX byte counts
   and elapsed time, per session.
-- **Logging** — raw byte log (`.raw`) and timestamped text log (`.log`), with
-  optional size-based rotation.
+- **Logging** — raw byte log (`.raw`) and timestamped text log (`.log`),
+  live-flushed (tail-able while running), with optional size-based rotation.
+- **Serial → network bridge** — repeat any input (serial especially) out over
+  UDP unicast / broadcast / multicast, either raw or one-datagram-per-line. Turn
+  a serial-only sensor into a network feed for the rest of the rig.
+- **Protocol simulator (replay recorded data)** — load a saved `.txt`/`.log` of
+  a device's sentences and broadcast them on a loop to simulate that device for
+  bench testing; build a per-device library of protocols. Captured logs can be
+  replayed directly (with the timestamp prefix stripped).
+- **Save / load configurations** — save a single input's full setup, or an
+  entire multi-input **workspace**, and restore it in one click.
 - **Dark theme** styled for survey/offshore use.
 
 ## Requirements
